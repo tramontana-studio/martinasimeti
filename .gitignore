@@ -1,0 +1,21 @@
+# WordPress core (managed by Studio)
+/wp-admin/
+/wp-includes/
+/*.php
+/license.txt
+/readme.html
+/wp-config.php
+
+# Local-only: database, env, caches
+/wp-content/database/
+/wp-content/db.php
+/wp-content/mu-plugins/
+/wp-content/upgrade/
+/wp-content/cache/
+/wp-content/debug.log
+.DS_Store
+
+# Default themes/plugins shipped with WordPress
+/wp-content/themes/twentytwenty*/
+/wp-content/plugins/akismet/
+/wp-content/plugins/hello.php

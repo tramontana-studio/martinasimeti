@@ -1,0 +1,25 @@
+/*
+Theme Name: Martina Simeti
+Description: Minimal block theme for the Martina Simeti gallery. Content model (artists, exhibitions, fairs, works) and presentation in one theme, no plugins.
+Version: 0.2.0
+Requires at least: 6.7
+Requires PHP: 8.0
+Text Domain: martinasimeti
+*/
+
+/* Hide empty bound paragraphs (e.g. a field left blank). */
+p:empty { display: none; }
+
+.ms-grid .wp-block-post-featured-image img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.ms-grid .wp-block-post-title a, .ms-related__item a { text-decoration: none; }
+.ms-related__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--wp--preset--spacing--40); }
+.ms-related__image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ms-related__title { display: block; margin-top: .5rem; font-weight: 500; }
+.ms-related__meta { display: block; font-size: var(--wp--preset--font-size--small); opacity: .7; }
+.ms-related__item a { color: inherit; display: block; }
+.ms-filter a { text-decoration: none; margin-right: 1.25rem; }
+.ms-filter a:hover { text-decoration: underline; }
+.ms-request__details > summary { display: inline-block; cursor: pointer; list-style: none; }
+.ms-request__details > summary::-webkit-details-marker { display: none; }
+.ms-request__form input[type=text], .ms-request__form input[type=email], .ms-request__form textarea { width: 100%; max-width: 32rem; }
+.ms-request__notice { padding: .75rem 1rem; border: 1px solid currentColor; }

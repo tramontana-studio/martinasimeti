@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ms-core/request-button",
+	"title": "Request this work",
+	"category": "widgets",
+	"icon": "email",
+	"description": "A request form for a work in the shop. No checkout.",
+	"textdomain": "ms-core",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"label": { "type": "string", "default": "Request this work" }
+	},
+	"supports": {
+		"autoRegister": true,
+		"html": false,
+		"spacing": { "margin": true }
+	}
+}

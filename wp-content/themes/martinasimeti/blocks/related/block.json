@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ms-core/related",
+	"title": "Related content",
+	"category": "widgets",
+	"icon": "networking",
+	"description": "Lists artists, exhibitions, fairs, works or news related to the current page.",
+	"textdomain": "ms-core",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"show": { "type": "string", "default": "exhibition", "enum": [ "artist", "exhibition", "fair", "work", "post" ] },
+		"heading": { "type": "string", "default": "" },
+		"limit": { "type": "integer", "default": 12 }
+	},
+	"supports": {
+		"autoRegister": true,
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true }
+	}
+}

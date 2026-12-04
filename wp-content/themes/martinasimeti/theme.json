@@ -63,7 +63,7 @@
 		},
 		"blocks": {
 			"core/post-title": { "typography": { "fontWeight": "400" } },
-			"core/site-title": { "typography": { "fontWeight": "400", "fontSize": "var(--wp--preset--font-size--medium)", "textTransform": "uppercase", "letterSpacing": "0.08em" } }
+			"core/site-title": { "typography": { "fontWeight": "400", "fontSize": "var(--wp--preset--font-size--medium)", "textTransform": "none", "letterSpacing": "normal" } }
 		}
 	},
 	"templateParts": [

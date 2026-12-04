@@ -43,6 +43,17 @@ function ms_fields(): array {
 			),
 		),
 		'exhibition' => array(
+			'ms_show_type'     => array(
+				'label'   => __( 'Type', 'ms-core' ),
+				'type'    => 'select',
+				'options' => array(
+					'solo'  => __( 'Solo show', 'ms-core' ),
+					'group' => __( 'Group show', 'ms-core' ),
+				),
+				'default' => 'solo',
+				'column'  => true,
+				'help'    => __( 'Solo shows are listed as "Our exhibitions" on the artist page, group shows (and fairs) as "Other exhibitions".', 'ms-core' ),
+			),
 			'ms_start_date'    => array(
 				'label'  => __( 'Start date', 'ms-core' ),
 				'type'   => 'date',

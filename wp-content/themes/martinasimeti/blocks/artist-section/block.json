@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ms-core/artist-section",
+	"title": "Artist section",
+	"category": "widgets",
+	"icon": "admin-users",
+	"description": "Sections of an artist: links to their exhibitions, selected works gallery, and the artist-filtered exhibitions page.",
+	"textdomain": "ms-core",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"section": { "type": "string", "default": "links", "enum": [ "links", "selected", "filtered" ] },
+		"heading": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"autoRegister": true,
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true, "padding": true }
+	}
+}

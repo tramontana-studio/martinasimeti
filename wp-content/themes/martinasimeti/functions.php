@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MS_CORE_VERSION', '0.2.0' );
+define( 'MS_CORE_VERSION', '0.3.0' );
 define( 'MS_CORE_DIR', get_template_directory() . '/' );
 
 add_action(
@@ -34,6 +34,7 @@ require_once MS_CORE_DIR . 'inc/relations.php';
 require_once MS_CORE_DIR . 'inc/queries.php';
 require_once MS_CORE_DIR . 'inc/bindings.php';
 require_once MS_CORE_DIR . 'inc/blocks.php';
+require_once MS_CORE_DIR . 'inc/artist-sections.php';
 require_once MS_CORE_DIR . 'inc/requests.php';
 
 if ( is_admin() ) {

@@ -56,28 +56,35 @@ function ms_render_related_block( array $attributes, string $content, WP_Block $
 	$out    .= '<h2 class="ms-related__heading">' . esc_html( $heading ) . '</h2><ul class="ms-related__list">';
 
 	foreach ( $ids as $id ) {
-		$type  = get_post_type( $id );
-		$meta  = '';
-		$thumb = get_the_post_thumbnail( $id, 'medium_large', array( 'loading' => 'lazy' ) );
-
-		if ( in_array( $type, ms_dated_types(), true ) ) {
-			$meta = ms_post_date_range( $id );
-		} elseif ( 'work' === $type ) {
-			$bits = array_filter( array( implode( ', ', array_map( 'get_the_title', ms_post_artists( $id ) ) ), get_post_meta( $id, 'ms_year', true ) ) );
-			$meta = implode( ', ', $bits );
-		} elseif ( 'post' === $type ) {
-			$meta = get_the_date( '', $id );
-		}
-
-		$out .= '<li class="ms-related__item">';
-		$out .= '<a href="' . esc_url( get_permalink( $id ) ) . '">';
-		$out .= $thumb ? '<span class="ms-related__image">' . $thumb . '</span>' : '';
-		$out .= '<span class="ms-related__title">' . esc_html( get_the_title( $id ) ) . '</span>';
-		$out .= $meta ? '<span class="ms-related__meta">' . esc_html( $meta ) . '</span>' : '';
-		$out .= '</a></li>';
+		$out .= ms_related_item_html( $id );
 	}
 
 	return $out . '</ul></section>';
+}
+
+/** One list item (thumbnail, title, meta) for a related post. */
+function ms_related_item_html( int $id ): string {
+	$type  = get_post_type( $id );
+	$meta  = '';
+	$thumb = get_the_post_thumbnail( $id, 'medium_large', array( 'loading' => 'lazy' ) );
+
+	if ( in_array( $type, ms_dated_types(), true ) ) {
+		$meta = ms_post_date_range( $id );
+	} elseif ( 'work' === $type ) {
+		$bits = array_filter( array( implode( ', ', array_map( 'get_the_title', ms_post_artists( $id ) ) ), get_post_meta( $id, 'ms_year', true ) ) );
+		$meta = implode( ', ', $bits );
+	} elseif ( 'post' === $type ) {
+		$meta = get_the_date( '', $id );
+	}
+
+	$out  = '<li class="ms-related__item">';
+	$out .= '<a href="' . esc_url( get_permalink( $id ) ) . '">';
+	$out .= $thumb ? '<span class="ms-related__image">' . $thumb . '</span>' : '';
+	$out .= '<span class="ms-related__title">' . esc_html( get_the_title( $id ) ) . '</span>';
+	$out .= $meta ? '<span class="ms-related__meta">' . esc_html( $meta ) . '</span>' : '';
+	$out .= '</a></li>';
+
+	return $out;
 }
 
 function ms_render_request_block( array $attributes, string $content, WP_Block $block ): string {

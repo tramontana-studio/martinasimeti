@@ -23,3 +23,11 @@ p:empty { display: none; }
 .ms-request__details > summary::-webkit-details-marker { display: none; }
 .ms-request__form input[type=text], .ms-request__form input[type=email], .ms-request__form textarea { width: 100%; max-width: 32rem; }
 .ms-request__notice { padding: .75rem 1rem; border: 1px solid currentColor; }
+
+/* Artist page: selected works gallery and exhibition links. */
+.ms-gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--wp--preset--spacing--40); }
+.ms-gallery__item a { color: inherit; text-decoration: none; display: block; }
+.ms-gallery__image img { display: block; width: 100%; height: auto; }
+.ms-artist-links__list { list-style: none; margin: 0; padding: 0; display: flex; gap: 2rem; flex-wrap: wrap; }
+.ms-artist-shows__artist { margin: 0 0 var(--wp--preset--spacing--40); }
+.ms-artist-shows section + section { margin-top: var(--wp--preset--spacing--50); }

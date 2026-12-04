@@ -5,7 +5,7 @@
  *  /exhibitions/?status=current|upcoming|past
  *  /fairs/?status=...
  *  /shop/                   (works marked "Show in shop"; also /works/?shop=1)
- *  /works/?artist=<slug>    (filter by artist, uses the ms_artist taxonomy)
+ *  /works/?ms_artist=<slug> (filter by artist: the taxonomy's own query var; ?artist= would clash with the Artist post type)
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -100,9 +100,6 @@ add_action(
 						),
 					)
 				);
-			}
-			if ( ! empty( $_GET['artist'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-				$query->set( 'ms_artist', sanitize_title( wp_unslash( $_GET['artist'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
 			}
 		}
 

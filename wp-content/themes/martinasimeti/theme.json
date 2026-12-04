@@ -15,8 +15,20 @@
 		"typography": {
 			"fluid": true,
 			"fontFamilies": [
-				{ "slug": "sans", "name": "Sans", "fontFamily": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" },
-				{ "slug": "serif", "name": "Serif", "fontFamily": "Georgia, 'Times New Roman', serif" }
+				{
+					"slug": "self-modern",
+					"name": "Self Modern",
+					"fontFamily": "'Self Modern', serif",
+					"fontFace": [
+						{
+							"fontFamily": "Self Modern",
+							"fontWeight": "100 900",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/SelfModern-Regular.ttf" ]
+						}
+					]
+				}
 			],
 			"fontSizes": [
 				{ "slug": "small", "name": "Small", "size": "0.875rem" },
@@ -37,10 +49,10 @@
 	},
 	"styles": {
 		"color": { "background": "var(--wp--preset--color--base)", "text": "var(--wp--preset--color--contrast)" },
-		"typography": { "fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": "var(--wp--preset--font-size--medium)", "lineHeight": "1.6" },
+		"typography": { "fontFamily": "var(--wp--preset--font-family--self-modern)", "fontSize": "var(--wp--preset--font-size--medium)", "lineHeight": "1.6" },
 		"elements": {
 			"link": { "color": { "text": "var(--wp--preset--color--contrast)" } },
-			"heading": { "typography": { "fontWeight": "500", "lineHeight": "1.15" } },
+			"heading": { "typography": { "fontWeight": "400", "lineHeight": "1.15" } },
 			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--x-large)" } },
 			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--large)" } },
 			"button": {
@@ -50,8 +62,8 @@
 			}
 		},
 		"blocks": {
-			"core/post-title": { "typography": { "fontWeight": "500" } },
-			"core/site-title": { "typography": { "fontWeight": "600", "fontSize": "var(--wp--preset--font-size--medium)", "textTransform": "uppercase", "letterSpacing": "0.08em" } }
+			"core/post-title": { "typography": { "fontWeight": "400" } },
+			"core/site-title": { "typography": { "fontWeight": "400", "fontSize": "var(--wp--preset--font-size--medium)", "textTransform": "uppercase", "letterSpacing": "0.08em" } }
 		}
 	},
 	"templateParts": [

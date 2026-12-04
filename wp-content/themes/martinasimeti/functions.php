@@ -23,6 +23,15 @@ add_action(
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+		add_editor_style( 'style.css' );
+	}
+);
+
+// Block themes do not load style.css by themselves.
+add_action(
+	'wp_enqueue_scripts',
+	static function (): void {
+		wp_enqueue_style( 'martinasimeti', get_stylesheet_uri(), array(), MS_CORE_VERSION );
 	}
 );
 

@@ -8,7 +8,6 @@
  *   reverse meta query, so there is one source of truth and nothing can drift.
  *
  *   Source type -> allowed targets
- *     fair  -> exhibition
  *     work  -> exhibition
  *     post  -> exhibition, fair, work   (news)
  */
@@ -19,7 +18,6 @@ const MS_LINK_KEY = '_ms_linked_id';
 
 function ms_link_targets(): array {
 	return array(
-		'fair' => array( 'exhibition' ),
 		'work' => array( 'exhibition' ),
 		'post' => array( 'exhibition', 'fair', 'work' ),
 	);
